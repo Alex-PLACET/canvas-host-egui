@@ -1,0 +1,28 @@
+# Formatting, lints, tests against a mock of the canvas-host C ABI, and the Emscripten target.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust
+        run: >
+          rustup toolchain install stable 1.85 --profile minimal
+          --component rustfmt --component clippy
+          --target wasm32-unknown-emscripten
+      - name: Formatting
+        run: cargo +stable fmt --check
+      - name: Clippy
+        run: cargo +stable clippy --all-targets -- -D warnings
+      - name: Test
+        run: cargo +stable test
+      - name: Test on the minimum supported Rust version
+        run: cargo +1.85 test
+      - name: Check for Emscripten
+        run: cargo +stable check --target wasm32-unknown-emscripten

@@ -144,4 +144,30 @@ mod tests {
             matches!(wheel.as_slice(), [Event::MouseWheel { unit: MouseWheelUnit::Line, delta, .. }] if *delta == egui::vec2(-1.0, 3.0))
         );
     }
+
+    #[test]
+    fn focus_and_unknown_buttons() {
+        let mut raw = RawInput::default();
+        apply_event(&mut raw, r#"{"type":"focus"}"#, 1.0);
+        assert!(raw.focused);
+        apply_event(&mut raw, r#"{"type":"blur"}"#, 1.0);
+        assert!(!raw.focused);
+        assert!(matches!(
+            raw.events.as_slice(),
+            [Event::WindowFocused(true), Event::WindowFocused(false)]
+        ));
+
+        assert!(events(&[r#"{"type":"pointerup","x":1,"y":1,"button":9}"#], 1.0).is_empty());
+    }
+
+    #[test]
+    fn command_follows_ctrl_off_mac_and_meta_on_mac() {
+        let ctrl = events(&[r#"{"type":"keydown","key":"c","code":"KeyC","ctrl":true}"#], 1.0);
+        assert!(matches!(&ctrl[0], Event::Key { modifiers, .. } if modifiers.command && !modifiers.mac_cmd));
+        let meta = events(
+            &[r#"{"type":"keydown","key":"c","code":"KeyC","meta":true,"isMac":true}"#],
+            1.0,
+        );
+        assert!(matches!(&meta[0], Event::Key { modifiers, .. } if modifiers.command && modifiers.mac_cmd));
+    }
 }

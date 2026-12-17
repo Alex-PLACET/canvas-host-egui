@@ -2,7 +2,7 @@
 name = "canvas-host-egui"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.82"
+rust-version = "1.85"
 description = "Run egui in a canvas-host canvas: Emscripten kernels in JupyterLite notebooks"
 license = "BSD-3-Clause"
 repository = "https://github.com/Alex-PLACET/canvas-host-egui"

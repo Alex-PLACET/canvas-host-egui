@@ -1,0 +1,18 @@
+[package]
+name = "canvas-host-egui"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Run egui in a canvas-host canvas: Emscripten kernels in JupyterLite notebooks"
+license = "BSD-3-Clause"
+repository = "https://github.com/Alex-PLACET/canvas-host-egui"
+readme = "README.md"
+keywords = ["egui", "jupyterlite", "emscripten", "webgl", "canvas"]
+categories = ["gui", "wasm"]
+
+[dependencies]
+canvas-host = { version = "0.3.0", git = "https://github.com/Alex-PLACET/canvas-host", rev = "df0fa96738de196064483cb35fdb712fb7a5ee08" }
+egui = { version = "0.31.1", default-features = false, features = ["default_fonts"] }
+egui_glow = { version = "0.31.1", default-features = false }
+glow = "0.16"
+serde_json = "1"

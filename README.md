@@ -49,8 +49,7 @@ Check `canvas_host::is_available()` before attaching when the program can run in
 
 ## Development
 
-The `canvas-host` dependency is a git dependency pinned to a commit of the canvas-host repository
-until that crate is published; bump the `rev` when its bindings change. `cargo test` runs the event translation tests and, against a mock of the canvas-host C ABI, the
+`cargo test` runs the event translation tests and, against a mock of the canvas-host C ABI, the
 `Runner` start-up and failure paths. The running state needs WebGL2, so it is only covered by a
 browser run (pyegui in JupyterLite). CI also checks formatting, clippy, the minimum Rust version
 (1.85) and `cargo check --target wasm32-unknown-emscripten`.
